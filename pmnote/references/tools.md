@@ -35,6 +35,7 @@
 - [Notion AI](https://pmnote.ai/tools/notion-ai)
 - [Nwiro AI Pro](https://pmnote.ai/tools/nwiro-ai-pro)
 - [OhMyGame](https://pmnote.ai/tools/ohmygame)
+- [OpenGame](https://pmnote.ai/tools/opengame)
 - [OpenRig](https://pmnote.ai/tools/openrig)
 - [Plask Motion](https://pmnote.ai/tools/plask)
 - [Quady3D AI](https://pmnote.ai/tools/quady3d)
