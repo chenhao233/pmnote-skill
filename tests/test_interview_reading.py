@@ -66,6 +66,13 @@ class InterviewPublicReading(unittest.TestCase):
             self.assertIn('此处是公开正文', index.verify_interview_detail(live, api.detail(LIVE_ID)))
             self.assertIn('原文 与排期 & 风险复盘', index.verify_interview_detail(archived, api.detail(ARCHIVE_ID)))
 
+    def test_owned_archive_accepts_three_digit_source_key(self):
+        recent = {**ARCHIVE, 'sourceKey': 'ix-150'}
+        with patch.object(public, 'request', side_effect=[owned_page([recent]), ARCHIVE_HTML]):
+            reader = public.Interviews()
+            self.assertEqual(reader.archive[ARCHIVE_ID]['sourceKey'], 'ix-150')
+            self.assertIn('风险复盘', index.verify_interview_detail(reader.archive[ARCHIVE_ID], reader.detail(ARCHIVE_ID)))
+
     def test_owned_transport_failure_does_not_fall_back_to_legacy(self):
         with patch.object(public, 'request', side_effect=[owned_page([]), ValueError('Public source HTTP 503')]) as request:
             with self.assertRaisesRegex(ValueError, '503'):

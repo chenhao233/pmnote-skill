@@ -163,7 +163,7 @@ class Interviews:
                 raise ValueError('Invalid public interview archive')
             self.archive = {}
             for item in archive:
-                if not isinstance(item, dict) or not re.fullmatch(r'ix-\d{2}', item.get('sourceKey', '')):
+                if not isinstance(item, dict) or not re.fullmatch(r'ix-\d{2,5}', item.get('sourceKey', '')):
                     raise ValueError('Invalid approved interview archive member')
                 entry = {**item, 'title': item.get('originalTitle') or item.get('title'), 'status': 'published'}
                 validate_interview(entry)
