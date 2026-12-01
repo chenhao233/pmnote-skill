@@ -381,6 +381,7 @@
 - [第198期 - 游戏公司的AI中场：一个“先不裁员”的承诺](https://www.xiaoyuzhoufm.com/episode/6af26e43b4a4e20202f7667b)
 - [第197期 - 喝了这杯 AI，代价呢？聊聊游戏人的2026【Hao&游戏人有态度串台】](https://www.xiaoyuzhoufm.com/episode/6af2c5305b7c4709bfe3ea28)
 - [第199期 - 游戏PM的下半场：团队收缩，AI上桌](https://www.xiaoyuzhoufm.com/episode/6afb1743fe62f8f52c4c2ead)
+- [第200期 - AI 进了游戏团队，PM 到底要管什么？从美术交接聊到人效和排期](https://www.xiaoyuzhoufm.com/episode/6affe576a4a79edf137c2507)
 - [【油管解读】造大模型的团队怎么定目标、招什么人——姚顺雨在清华姚班的分享全文](https://www.xiaoyuzhoufm.com/episode/6b00547e77e5b18a33306131)
 
 ## 知乎
