@@ -192,6 +192,7 @@
 - [杭州游戏 PM 招聘岗位](https://pmnote.ai/community/jobs/city/hangzhou)
 - [上海游戏 PM 招聘岗位](https://pmnote.ai/community/jobs/city/shanghai)
 - [深圳游戏 PM 招聘岗位](https://pmnote.ai/community/jobs/city/shenzhen)
+- [FunPlus游戏 PM 招聘岗位](https://pmnote.ai/community/jobs/company/46756e506c7573)
 - [波克城市游戏 PM 招聘岗位](https://pmnote.ai/community/jobs/company/boke)
 - [字节游戏游戏 PM 招聘岗位](https://pmnote.ai/community/jobs/company/bytedance)
 - [点点互动游戏 PM 招聘岗位](https://pmnote.ai/community/jobs/company/century-games)
