@@ -30,12 +30,27 @@ def fetch():
     return public.get_json(SOURCE)
 
 
-def snapshot(source_index=None, expected_sha=None):
+def candidate_interview_html(source_index, site_dir, sha):
+    built_index = site_dir / 'agent-page-index.json'
+    if source_index.resolve() != built_index.resolve():
+        raise ValueError('Candidate index must come from the same website build')
+    if not re.fullmatch(r'[0-9a-f]{7,40}', sha or ''):
+        raise ValueError('Website candidate SHA is required')
+    version = json.loads((site_dir / 'h5-version.json').read_text())
+    full_sha = version.get('sourceCommit', '')
+    if (not re.fullmatch(r'[0-9a-f]{40}', full_sha) or not full_sha.startswith(sha)
+            or version.get('sourceDirty') is not False or version.get('profile') != 'web'):
+        raise ValueError('Candidate interview archive must come from the clean target website build')
+    return (site_dir / 'community/experiences/index.html').read_text()
+
+
+def snapshot(source_index=None, expected_sha=None, *, site_dir=None, candidate_sha=None):
+    html = candidate_interview_html(source_index, site_dir, candidate_sha) if site_dir else None
     before = public.get_json(public.BASE + '/build-info.json')['sha']
     if not re.fullmatch(r'[0-9a-f]{7,40}', before) or (expected_sha and before != expected_sha):
         raise ValueError('Production SHA differs from the release being synchronized')
     data = json.loads(source_index.read_text()) if source_index else fetch()
-    data['interviews'] = public.Interviews().listing()
+    data['interviews'] = public.Interviews(candidate_html=html).listing()
     after = public.get_json(public.BASE + '/build-info.json')['sha']
     if before != after:
         raise ValueError('Production changed during Skill snapshot; old files preserved')
@@ -206,6 +221,7 @@ def main():
     parser.add_argument('--source-index', type=Path)
     parser.add_argument('--expected-sha')
     parser.add_argument('--site-dir', type=Path)
+    parser.add_argument('--candidate-sha')
     args = parser.parse_args()
     if args.command == 'verify-thoughts':
         if not args.source_index or not args.site_dir:
@@ -213,15 +229,15 @@ def main():
         evidence = verify_thoughts(json.loads(args.source_index.read_text()), args.site_dir)
         print(json.dumps(evidence, ensure_ascii=False))
         return
-    if args.site_dir:
-        parser.error('--site-dir is only for explicit local thought verification')
+    if (args.site_dir or args.candidate_sha) and not (args.command == 'impact' and args.source_index and args.site_dir and args.candidate_sha and not args.expected_sha and not args.remote):
+        parser.error('Candidate site verification requires impact, --source-index, --site-dir and --candidate-sha')
     if args.source_index and args.command != 'impact':
         parser.error('--source-index is only for candidate impact checks; published indices must come from production')
     if args.command in ('update', 'impact', 'verify') or args.remote:
         day = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date().isoformat()
         if (REFS / 'index.md').exists():
             day = re.search(r'更新日期：(\d{4}-\d{2}-\d{2})', (REFS / 'index.md').read_text())[1]
-        data, site_sha = snapshot(args.source_index, args.expected_sha)
+        data, site_sha = snapshot(args.source_index, args.expected_sha, site_dir=args.site_dir, candidate_sha=args.candidate_sha)
         result = render(data, day)
         # An incomplete remote response must not erase an existing category.
         for name, body in result.items():

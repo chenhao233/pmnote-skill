@@ -148,13 +148,14 @@ class InterviewArchiveText(HTMLParser):
 
 
 class Interviews:
-    def __init__(self):
+    def __init__(self, *, candidate_html=None):
         parser = PublicConfig()
-        parser.feed(request(BASE + '/community/experiences/'))
+        parser.feed(request(BASE + '/community/experiences/') if candidate_html is None else candidate_html)
         attrs = parser.values
         self.archive = None
-        if attrs.get('data-public-reading') == 'true':
-            self.url = BASE + '/api/public-reading/interviews'
+        if candidate_html is not None or attrs.get('data-public-reading') == 'true':
+            origin = BASE if candidate_html is None else 'https://app.pmnote.cn'
+            self.url = origin + '/api/public-reading/interviews'
             self.headers = {}
             if parser.archive is None:
                 raise ValueError('Public interview archive metadata missing')

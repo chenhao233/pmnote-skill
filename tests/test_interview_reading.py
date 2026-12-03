@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -65,6 +66,42 @@ class InterviewPublicReading(unittest.TestCase):
             self.assertEqual([row['id'] for row in api.listing('风险复盘')], [ARCHIVE_ID])
             self.assertIn('此处是公开正文', index.verify_interview_detail(live, api.detail(LIVE_ID)))
             self.assertIn('原文 与排期 & 风险复盘', index.verify_interview_detail(archived, api.detail(ARCHIVE_ID)))
+
+    def test_candidate_snapshot_uses_matching_build_and_live_anonymous_directory(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            html = root / 'community/experiences/index.html'
+            html.parent.mkdir(parents=True)
+            html.write_text(owned_page([ARCHIVE]).replace('data-public-reading="true" ', ''))
+            source = root / 'agent-page-index.json'
+            source.write_text(json.dumps({'version': 'candidate-index'}))
+            sha = '1234567890abcdef' * 2 + '12345678'
+            version = root / 'h5-version.json'
+            version.write_text(json.dumps({'sourceCommit': sha, 'sourceDirty': False, 'profile': 'web'}))
+            directory_response = json.dumps({'items': [LIVE], 'hasMore': False, 'total': 1})
+
+            def request(url, payload=None, headers=None):
+                if url == public.BASE + '/build-info.json':
+                    return '{"sha":"abcdef12"}'
+                self.assertEqual(url, 'https://app.pmnote.cn/api/public-reading/interviews')
+                self.assertEqual(payload['action'], 'interviews_list')
+                self.assertEqual(headers, {})
+                return directory_response
+
+            with patch.object(public, 'request', side_effect=request):
+                data, live_sha = index.snapshot(source, site_dir=root, candidate_sha=sha[:8])
+                self.assertEqual([row['id'] for row in data['interviews']], [LIVE_ID, ARCHIVE_ID])
+                self.assertEqual(live_sha, 'abcdef12')
+                with self.assertRaisesRegex(ValueError, 'clean target'):
+                    index.snapshot(source, site_dir=root, candidate_sha='fedcba98')
+                with self.assertRaisesRegex(ValueError, 'same website build'):
+                    index.snapshot(root / 'separate-index.json', site_dir=root, candidate_sha=sha)
+
+    def test_candidate_interview_archive_must_use_the_official_independent_source(self):
+        with patch.object(public, 'request') as request:
+            with self.assertRaisesRegex(ValueError, 'archive metadata missing'):
+                public.Interviews(candidate_html=f'<body {LEGACY_ATTRS}>')
+            request.assert_not_called()
 
     def test_owned_archive_accepts_three_digit_source_key(self):
         recent = {**ARCHIVE, 'sourceKey': 'ix-150'}
