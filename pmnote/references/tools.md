@@ -3,6 +3,7 @@
 先按职能与场景找工具，再读详情中的边界、费用和官方来源。可用随包脚本 `python3 <Skill目录>/scripts/read.py tool <工具slug>` 获取官网当前公开正文；价格与能力仍需核对官方来源及日期。
 
 - [游戏研发 AI 工具](https://pmnote.ai/tools)
+- [AI Game Makers](https://pmnote.ai/tools/ai-game-makers)
 - [Browser Use](https://pmnote.ai/tools/browser-use)
 - [ChatGPT](https://pmnote.ai/tools/chatgpt)
 - [Claude](https://pmnote.ai/tools/claude)
@@ -13,6 +14,7 @@
 - [把需求整理成可追溯的评审包 · AI 工具专题](https://pmnote.ai/tools/collections/version-review)
 - [ComfyUI](https://pmnote.ai/tools/comfyui)
 - [Grok Build（原 Cursor）](https://pmnote.ai/tools/cursor)
+- [DramaFork](https://pmnote.ai/tools/dramafork)
 - [earshot](https://pmnote.ai/tools/earshot)
 - [帧灵 FrameSprite](https://pmnote.ai/tools/framesprite)
 - [GenMusic](https://pmnote.ai/tools/genmusic)

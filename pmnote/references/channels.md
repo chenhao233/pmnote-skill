@@ -383,6 +383,7 @@
 - [第199期 - 游戏PM的下半场：团队收缩，AI上桌](https://www.xiaoyuzhoufm.com/episode/6afb1743fe62f8f52c4c2ead)
 - [第200期 - AI 进了游戏团队，PM 到底要管什么？从美术交接聊到人效和排期](https://www.xiaoyuzhoufm.com/episode/6affe576a4a79edf137c2507)
 - [【油管解读】造大模型的团队怎么定目标、招什么人——姚顺雨在清华姚班的分享全文](https://www.xiaoyuzhoufm.com/episode/6b00547e77e5b18a33306131)
+- [【2027加更】美术项目管理基础：AI 进入美术生产管线](https://www.xiaoyuzhoufm.com/episode/6b1980e41cf81347ed8a712b)
 
 ## 知乎
 
