@@ -15,7 +15,7 @@ REFS = ROOT / 'pmnote' / 'references'
 spec = importlib.util.spec_from_file_location('public_read', ROOT / 'pmnote/scripts/read.py')
 public = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(public)
-SOURCE = 'https://pmnote.ai/agent-page-index.json'
+SOURCE = public.PUBLIC_INDEX
 TITLES = dict(articles='文章与视频配套文字', podcasts='播客公开页面',
               glossary='术语', jobs='公开岗位', services='课程与咨询介绍',
               guides='指南与栏目入口', channels='频道公开目录',

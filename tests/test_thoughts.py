@@ -2,6 +2,7 @@ import copy
 import importlib.util
 import json
 import os
+from html.parser import HTMLParser
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -84,6 +85,16 @@ class Thoughts(unittest.TestCase):
             with self.assertRaises(ValueError): reader.thought_markdown(self.work)
 
 
+class PublishedLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.targets = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            self.targets.append(dict(attrs)['href'])
+
+
 @unittest.skipUnless(os.environ.get('PMNOTE_CANDIDATE_DIST'), 'Explicit real candidate directory required')
 class RealCandidate(unittest.TestCase):
     def test_all_thoughts_discovered_and_read_without_network_or_private_fields(self):
@@ -96,10 +107,22 @@ class RealCandidate(unittest.TestCase):
             initial = {row['id']: row['writtenAt'] for row in evidence['issues'] if row['id'] in {'thought-259', 'thought-258', 'thought-257', 'thought-256'}}
             self.assertEqual(initial, {'thought-259':'2026-11-03', 'thought-258':'2026-10-30', 'thought-257':'2026-10-29', 'thought-256':'2026-10-28'})
             self.assertTrue(all(row['bodyChars'] > 80 for row in evidence['issues']))
-            self.assertTrue(all(row['bodyChars'] > 500 and row['referenceLinks'] >= 1 for row in evidence['issues'] if row['id'] in initial))
+            self.assertTrue(all(row['bodyChars'] > 500 for row in evidence['issues'] if row['id'] in initial))
+            counts = {row['id']: row['referenceLinks'] for row in evidence['issues']}
+            self.assertGreater(sum(counts.values()), 0)
             works = reader.Works(site)
             for row in works.listing(topic='work-thoughts'):
-                text = reader.work_markdown(works.detail(row['id']))
+                detail = works.detail(row['id'])
+                text = reader.work_markdown(detail)
+                thought = detail['work']['thought']
+                self.assertIn('原始来源：' + thought['sourceUrl'], text)
+                # An issue may cite no external links. Preserve every link it actually has.
+                links = PublishedLinks()
+                links.feed(thought['bodyHtml'])
+                links.close()
+                self.assertEqual(counts[row['id']], len(links.targets), row['id'])
+                for url in links.targets:
+                    self.assertIn('](' + url.replace('(', '%28').replace(')', '%29') + ')', text)
                 self.assertNotIn('notion.com', text)
                 self.assertNotIn('privacyNotes', text)
                 self.assertNotIn('写于', text)

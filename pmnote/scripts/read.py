@@ -12,6 +12,7 @@ import urllib.request
 from urllib.parse import parse_qs, urlsplit, urljoin, urlencode
 
 BASE = 'https://pmnote.ai'
+PUBLIC_INDEX = BASE + '/agent-page-index.json'
 COMMUNITY_ORIGIN = 'https://thilhtqbtpxbgszpnlwn.supabase.co'
 UUID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')
 
@@ -36,9 +37,12 @@ def request(url, payload=None, headers=None):
         try:
             req = urllib.request.Request(url, data=data, headers=options)
             with urllib.request.build_opener(SameOriginRedirect()).open(req, timeout=25) as response:
-                raw = response.read(10_000_001)
-            if len(raw) > 10_000_000:
-                raise ValueError('Public response exceeds 10 MB; nothing truncated')
+                # Only the complete public directory gets a larger response budget.
+                is_index = data is None and url == PUBLIC_INDEX and response.geturl() == PUBLIC_INDEX
+                limit = 16_000_000 if is_index else 10_000_000
+                raw = response.read(limit + 1)
+            if len(raw) > limit:
+                raise ValueError(f'Public response exceeds {limit // 1_000_000} MB; nothing truncated')
             return raw.decode('utf-8')
         except urllib.error.HTTPError as error:
             raise ValueError('Public source HTTP ' + str(error.code)) from None

@@ -154,8 +154,13 @@ class CandidateWorks(unittest.TestCase):
             self.assertEqual(len(money['platformVariants']), 2)
             for old in ('zhihu:2074497837753169589', 'xiaoyuzhou:6a89398c1352af56ff3a2665'):
                 self.assertEqual(works.detail(old), money)
-            self.assertEqual({v['publishedAt'] for v in money['platformVariants']},
-                             {'2026-08-22T06:08:50.000Z', '2026-08-22T06:09:20.000Z'})
+            # ISO 8601 allows either Z or an explicit UTC offset for the same instant.
+            instants = {datetime.datetime.fromisoformat(v['publishedAt'].replace('Z', '+00:00'))
+                        for v in money['platformVariants']}
+            self.assertEqual(instants, {
+                datetime.datetime(2026, 8, 22, 6, 8, 50, tzinfo=datetime.timezone.utc),
+                datetime.datetime(2026, 8, 22, 6, 9, 20, tzinfo=datetime.timezone.utc),
+            })
 
 
 if __name__ == '__main__':
