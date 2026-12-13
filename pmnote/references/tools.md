@@ -18,6 +18,7 @@
 - [earshot](https://pmnote.ai/tools/earshot)
 - [帧灵 FrameSprite](https://pmnote.ai/tools/framesprite)
 - [GenMusic](https://pmnote.ai/tools/genmusic)
+- [Godot Editor MCP](https://pmnote.ai/tools/godot-editor-mcp)
 - [Gua](https://pmnote.ai/tools/gua)
 - [GVHMR](https://pmnote.ai/tools/gvhmr)
 - [海螺 AI](https://pmnote.ai/tools/hailuo)

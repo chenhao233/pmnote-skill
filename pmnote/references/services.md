@@ -5,5 +5,5 @@
 - [美术项目管理基础](https://pmnote.ai/courses/game-art-project-management)
 - [游戏PM的AI实战手册2027](https://pmnote.ai/courses/game-pm-ai-practical-guide)
 - [游戏项目管理14讲](https://pmnote.ai/courses/game-project-management-14-lessons)
-- [Game PM Courses and Consulting](https://pmnote.ai/en/services)
+- [Hao’s game PM courses and consulting · PMNote](https://pmnote.ai/en/services)
 - [Hao 的游戏 PM 课程与咨询](https://pmnote.ai/services)
