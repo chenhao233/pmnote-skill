@@ -384,6 +384,7 @@
 - [第200期 - AI 进了游戏团队，PM 到底要管什么？从美术交接聊到人效和排期](https://www.xiaoyuzhoufm.com/episode/6affe576a4a79edf137c2507)
 - [【油管解读】造大模型的团队怎么定目标、招什么人——姚顺雨在清华姚班的分享全文](https://www.xiaoyuzhoufm.com/episode/6b00547e77e5b18a33306131)
 - [【2027加更】美术项目管理基础：AI 进入美术生产管线](https://www.xiaoyuzhoufm.com/episode/6b1980e41cf81347ed8a712b)
+- [第201期 - 2026，游戏行业没有中间地带](https://www.xiaoyuzhoufm.com/episode/6b1e7a978b841ef58e629a9d)
 
 ## 知乎
 
@@ -684,7 +685,6 @@
 - [从人盯人到机制盯人：PM的关键跃迁](https://www.bilibili.com/video/BV1hLwMzwE5S/)
 - [3分钟沉浸式模拟面试｜腾讯游戏PM岗](https://www.bilibili.com/video/BV1HoPFezE7z/)
 - [游戏PM的4个职业陷阱](https://www.bilibili.com/video/BV1HvwMzEEYr/)
-- [用 AI 干得越快，分给我的活就越多？](https://www.bilibili.com/video/BV1HWypzwEd6/)
 - [游戏PM千万不要当纯催进度的工具人。。](https://www.bilibili.com/video/BV1i773zHEPb/)
 - [腾讯游戏PM实习面试模拟（附思路）](https://www.bilibili.com/video/BV1ifWKecEg6/)
 - [美术PM有点难，但更难的是...](https://www.bilibili.com/video/BV1igfmYmEj6/)
@@ -730,7 +730,6 @@
 - [2026秋招游戏PM面试攻略【直播回放】](https://www.bilibili.com/video/BV1rFpQz9E3o/)
 - [游戏公司PM如何判断优先级](https://www.bilibili.com/video/BV1rguzzHEuy/)
 - [3步讲透团队融入丨游戏公司面试](https://www.bilibili.com/video/BV1ru41177yJ/)
-- [三视图交给 3D 来做，那角色设计谁拍板？](https://www.bilibili.com/video/BV1rWypzcEoJ/)
 - [游戏公司PM能为提升产品质量做些什么？](https://www.bilibili.com/video/BV1SfxezcE7i/)
 - [游戏行业PM每天到底在做什么？](https://www.bilibili.com/video/BV1sNoQBcE1Z/)
 - [做到这几点，毁掉一个游戏PM](https://www.bilibili.com/video/BV1SuBFYnEKz/)
@@ -740,6 +739,7 @@
 - [游戏行业PM的年度总结](https://www.bilibili.com/video/BV1TzvfBeEeW/)
 - [游戏PM的3年之痒](https://www.bilibili.com/video/BV1u3zzBdEnY/)
 - [干了9年游戏PM,我才看清这个岗位的三层真相](https://www.bilibili.com/video/BV1ubofBZEmH/)
+- [2026丨游戏行业没有中间地带](https://www.bilibili.com/video/BV1uFCyzPETh/)
 - [游戏PM复工急救包](https://www.bilibili.com/video/BV1UgNceXEVT/)
 - [入行游戏PM掌握这些技术知识就够了](https://www.bilibili.com/video/BV1uqbMzwEWk/)
 - [🆘游戏PM秋招密码⁉️让你轻松弯道超车](https://www.bilibili.com/video/BV1uy4y1P7y4/)

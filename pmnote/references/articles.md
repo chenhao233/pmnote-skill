@@ -58,6 +58,7 @@
 - [工作思考周辑：高吞吐不等于高产出（200–204）](https://pmnote.ai/articles/thoughts-2026-w30)
 - [工作思考周辑：目的不是省钱，是不浪费钱（205–209）](https://pmnote.ai/articles/thoughts-2026-w31)
 - [学项目管理，为什么看了那么多方法论还是管不好项目？](https://pmnote.ai/articles/why-methodology-isnt-enough)
+- [工作思考 · 第286期](https://pmnote.ai/community/library/data/works/dGhvdWdodC0yODY.json)
 - [工作思考 · 第259期](https://pmnote.ai/community/library/data/works/dGhvdWdodC0yNTk.json)
 - [工作思考 · 第258期](https://pmnote.ai/community/library/data/works/dGhvdWdodC0yNTg.json)
 - [工作思考 · 第257期](https://pmnote.ai/community/library/data/works/dGhvdWdodC0yNTc.json)
