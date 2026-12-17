@@ -4,6 +4,7 @@
 
 - [游戏研发 AI 工具](https://pmnote.ai/tools)
 - [AI Game Makers](https://pmnote.ai/tools/ai-game-makers)
+- [Beckett Godot MCP](https://pmnote.ai/tools/beckett-godot-mcp)
 - [Browser Use](https://pmnote.ai/tools/browser-use)
 - [ChatGPT](https://pmnote.ai/tools/chatgpt)
 - [Claude](https://pmnote.ai/tools/claude)
@@ -17,6 +18,7 @@
 - [DramaFork](https://pmnote.ai/tools/dramafork)
 - [earshot](https://pmnote.ai/tools/earshot)
 - [帧灵 FrameSprite](https://pmnote.ai/tools/framesprite)
+- [gamedev-toolkit](https://pmnote.ai/tools/gamedev-toolkit)
 - [GenMusic](https://pmnote.ai/tools/genmusic)
 - [Godot Editor MCP](https://pmnote.ai/tools/godot-editor-mcp)
 - [Gua](https://pmnote.ai/tools/gua)
