@@ -737,6 +737,7 @@
 - [到底什么是「能赚钱」的副业？](https://www.bilibili.com/video/BV1sx6tYcERP/)
 - [游戏PM月度总结｜版本收敛期复盘](https://www.bilibili.com/video/BV1T9Jn6xEAp/)
 - [网易游戏PM面试真题（难度：高）](https://www.bilibili.com/video/BV1TBgvecEbS/)
+- [游戏PM面试后没下文？面试官看重的5个加分项](https://www.bilibili.com/video/BV1TPCczrEJc/)
 - [游戏行业PM的年度总结](https://www.bilibili.com/video/BV1TzvfBeEeW/)
 - [游戏PM的3年之痒](https://www.bilibili.com/video/BV1u3zzBdEnY/)
 - [干了9年游戏PM,我才看清这个岗位的三层真相](https://www.bilibili.com/video/BV1ubofBZEmH/)
