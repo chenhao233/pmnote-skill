@@ -61,5 +61,6 @@
 - [TRELLIS.2](https://pmnote.ai/tools/trellis2)
 - [Tripo](https://pmnote.ai/tools/tripo)
 - [Unity MCP](https://pmnote.ai/tools/unity-mcp)
+- [游戏 PM 版本延期决策练习](https://pmnote.ai/tools/version-delay)
 - [VibeUE](https://pmnote.ai/tools/vibeue)
 - [WorkBuddy](https://pmnote.ai/tools/workbuddy)
