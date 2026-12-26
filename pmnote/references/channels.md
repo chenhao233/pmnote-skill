@@ -384,6 +384,7 @@
 - [第200期 - AI 进了游戏团队，PM 到底要管什么？从美术交接聊到人效和排期](https://www.xiaoyuzhoufm.com/episode/6affe576a4a79edf137c2507)
 - [【油管解读】造大模型的团队怎么定目标、招什么人——姚顺雨在清华姚班的分享全文](https://www.xiaoyuzhoufm.com/episode/6b00547e77e5b18a33306131)
 - [第202期 - 游戏PM的深度思考能力是什么、该怎么建立](https://www.xiaoyuzhoufm.com/episode/6b16c7cd1cf81347ed86e94e)
+- [第203期 - 游戏PM面试后没下文？面试官看重的5个加分项](https://www.xiaoyuzhoufm.com/episode/6b17d4551cf81347ed8827a5)
 - [【2027加更】美术项目管理基础：AI 进入美术生产管线](https://www.xiaoyuzhoufm.com/episode/6b1980e41cf81347ed8a712b)
 - [第201期 - 2026，游戏行业没有中间地带](https://www.xiaoyuzhoufm.com/episode/6b1e7a978b841ef58e629a9d)
 
@@ -630,6 +631,7 @@
 - [以前没人告诉我的那些转型PM小技巧](https://www.bilibili.com/video/BV15kzzBvEDd/)
 - [游戏行业的高薪是裹着蜜糖的砒霜](https://www.bilibili.com/video/BV15WuzzkEPs/)
 - [转型游戏PM时，怎么把原岗位能力翻译成管理证据](https://www.bilibili.com/video/BV166gx6TEQD/)
+- [游戏 PM 找工作，提前 3 到 6 个月做什么？](https://www.bilibili.com/video/BV16oUazPEQz/)
 - [作为PM leader 我会优先招聘什么样的PM](https://www.bilibili.com/video/BV16shPz6E7E/)
 - [培训费2w⁉️校招面试卷到这个程度了吗](https://www.bilibili.com/video/BV17H4y1f7Ju/)
 - [游戏公司老板说“有机会转正”，能信吗？](https://www.bilibili.com/video/BV17q8R6hEbZ/)
@@ -691,6 +693,7 @@
 - [美术PM有点难，但更难的是...](https://www.bilibili.com/video/BV1igfmYmEj6/)
 - [快速帮你理顺PM秋招的7个信息差（答疑篇](https://www.bilibili.com/video/BV1iGHwzBEqn/)
 - [游戏人每天看什么？公众号推荐](https://www.bilibili.com/video/BV1iM1bYFE7y/)
+- [看完 GPT-Ada，我在想以后怎么做游戏](https://www.bilibili.com/video/BV1irSAz1Eab/)
 - [零经验转行 外包offer能接吗？| 月度答疑01](https://www.bilibili.com/video/BV1iVZ9BxEvV/)
 - [豆包挑战游戏PM面试](https://www.bilibili.com/video/BV1jAeJzQEnT/)
 - [偷偷聊聊八卦...](https://www.bilibili.com/video/BV1JMFce4ENn/)
